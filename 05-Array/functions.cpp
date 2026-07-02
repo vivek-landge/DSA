@@ -106,6 +106,7 @@ int product(int arr[] ,int n){
 }
 
 void SwapMaxMin(int arr[] , int n){
+    // Swapping the min and max values in the array
     int size = n;
     int temp = arrLargest(arr , size); 
     int max = indexof(arr, size,arrLargest(arr , size));
@@ -114,9 +115,24 @@ void SwapMaxMin(int arr[] , int n){
     arr[min] = temp ;  
 }
 
+void intersection(int arr[],int a , int array[] , int b){
+    int sz1= a;
+    int sz2= b;
+   
+    for(int i=0 ; i<sz1 ; i++){
+        for(int j=0; j<sz2 ; j++){
+            if(arr[i] == array[j]){
+                cout << arr[i] << "\t";
+            }
+        }
+    }
+    
+}
 int main(){
     int Marks[] = {15,65,20,18};
     int size = 4;
+    int Score[]= {25,15,48,41,20};
+    int length = 5;
 
     cout << "Largest :" << arrLargest(Marks , size) << endl ;
 
@@ -138,6 +154,10 @@ int main(){
     SwapMaxMin(Marks,size);
     cout << "Min Max Swap" ; printArr(Marks , size);
     cout << endl;
+
+    cout << "Intersection of the arrays :";intersection(Marks,size,Score,length);
+    cout << endl;
+    printArr(Score , length);
 
     return 0;
 
